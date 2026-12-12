@@ -5,6 +5,7 @@ requires-python = ">=3.10"
 
 [tool.ruff]
 line-length = 130
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
