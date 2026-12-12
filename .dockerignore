@@ -1,0 +1,7 @@
+mlruns/
+mlflow.db
+.git/
+notebooks/
+reports/
+tests/
+__pycache__/
