@@ -1,0 +1,44 @@
+# CI: при каждом push -> линтер -> переобучение и тесты -> сборка Docker и проверка /health
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check .
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Retrain the model and log to MLflow
+        run: python -m loan_model.train --data data/german_credit.csv --out models
+      - run: pytest -q
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t loan-api:${{ github.sha }} .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8000:8000 --name api loan-api:${{ github.sha }}
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && break; sleep 1; done
+          curl -fs localhost:8000/health
