@@ -1,0 +1,19 @@
+{
+  "model_version": "1.0.0",
+  "created_utc": "2026-12-11T20:00:05Z",
+  "data_sha256": "d0baf9fddd41e5a6af0ba84e6037a415f11384dd40c494186563a2d3b68f5c25",
+  "sklearn_version": "1.6.1",
+  "params": {
+    "alpha": 1.0,
+    "threshold": 0.5,
+    "seed": 42
+  },
+  "metrics": {
+    "test_auc": 0.7831216931216931,
+    "test_accuracy": 0.77,
+    "approval_female": 0.7524752475247525,
+    "approval_male": 0.7688442211055276,
+    "dp_diff_sex": -0.01636897358077516
+  },
+  "mlflow_run_id": "739376a7e4a948ada2ca8fd056df15ce"
+}
